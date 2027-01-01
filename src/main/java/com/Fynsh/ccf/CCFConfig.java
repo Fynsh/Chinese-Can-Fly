@@ -44,7 +44,7 @@ public final class CCFConfig {
                 "chineseLanguages: 被视为\"中文系\"的语言代码列表。",
                 "  - 可包含具体语言代码（如 zh_cn、zh_tw）",
                 "  - 若包含 \"" + ALL_LANGUAGES + "\"，则视为所有语言均为中文",
-                "followingTime: 背包满时挖掘掉落物跟随玩家的持续时间（tick）。",
+                "followingTime: 背包满时掉落物（挖掘方块或击杀实体产生）跟随玩家的持续时间（tick）。",
                 "maxFollowDistance: 跟随掉落物的最大搜索距离（方块）。"
         );
 
@@ -57,7 +57,7 @@ public final class CCFConfig {
                 );
 
         FOLLOWING_TIME = builder
-                .comment("掉落物跟随玩家的持续时间（tick）")
+                .comment("背包满时掉落物跟随玩家的持续时间（tick）")
                 .defineInRange("followingTime", DEFAULT_FOLLOWING_TIME, 0, Integer.MAX_VALUE);
 
         MAX_FOLLOW_DISTANCE = builder

@@ -25,6 +25,8 @@ import java.util.List;
  *
  * <p>这样既保留了原版语义，也避免了过去“取消事件 + 手动 destroyBlock”导致的
  * 工具不掉耐久、不给经验、潜影盒内容物丢失、创造模式仍产出掉落物等问题。</p>
+ *
+ * <p>入包与跟随掉落物的转运逻辑同时被 {@link CCFEntityDropHandler} 复用于实体掉落物。</p>
  */
 @Mod.EventBusSubscriber(modid = CCFMod.MODID, value = Dist.CLIENT)
 public final class CCFBlockHandler {
@@ -132,13 +134,12 @@ public final class CCFBlockHandler {
      * 把掉落物放入背包；放不下的部分转为跟随掉落物。
      *
      * <p>{@link net.minecraft.world.entity.player.Inventory#add(ItemStack)} 会直接修改传入的
-     * {@link ItemStack}：全部放入时返回 {@code true} 并清空，部分放入时返回 {@code false}
-     * 并保留剩余数量。这里传入实体自己的物品栈即可，无需额外拷贝。</p>
+     * {@link ItemStack}：已放入背包的数量会从栈中扣除，剩余数量继续留在栈中（返回值只表示
+     * 是否放入了至少一部分，不能用来判断是否已全部放入）。因此调用后检查栈是否为空，
+     * 非空部分转为跟随掉落物即可。</p>
      */
-    private static void deliver(ServerLevel level, Player player, ItemStack stack) {
-        if (player.getInventory().add(stack)) {
-            return;
-        }
+    static void deliver(ServerLevel level, Player player, ItemStack stack) {
+        player.getInventory().add(stack);
         if (!stack.isEmpty()) {
             spawnFollowItem(level, player, stack);
         }
