@@ -75,6 +75,17 @@ processResources {
     filesMatching('META-INF/neoforge.mods.toml') {
         expand project.properties
     }
+    // expand 的占位符取值来自 gradle.properties；声明为输入，版本号变化时才会重新生成元数据。
+    inputs.properties(
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_license            : mod_license,
+            mod_description        : mod_description,
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range      : neo_version_range
+    )
 }
 
 jar {

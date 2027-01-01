@@ -23,7 +23,7 @@ public final class CCFMod {
 
     /**
      * 掉落物功能是否启用（由 {@code /ccf if_follow} 控制，按存档保存）。
-     * 包含两部分：方块挖掘直接入包、背包满时的跟随掉落物。
+     * 包含两部分：方块挖掘/实体掉落直接入包、背包满时的跟随掉落物。
      */
     public static volatile boolean followEnabled = true;
 
